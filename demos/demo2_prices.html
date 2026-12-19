@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>energycost.js Demo #2: Consumption with Prices</title>
+	<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+	<h1>energycost.js Demo #2: Consumption with Prices</h1>
+	<p>In this demo, the energy cost is available.</p>
+	<div id="plot"/>
+	<script type="module">
+		import { createPlot } from "../energycost.mjs";
+		const dataUrl = "consumption.dat";
+		const res = await fetch(dataUrl);
+		if (!res.ok) throw new Error(`HTTP ${res.status} for ${dataUrl}`);
+		const data = await res.text();
+		const plot = createPlot(
+			document.getElementById("plot"),
+			data,
+			{ currency: "EUR", monthly: 16.90, consumption: 0.319 });
+	</script>
+</body>
+</html>

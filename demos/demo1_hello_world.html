@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>energycost.js Demo #1: Plain Consumption</title>
+	<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+	<h1>energycost.js Demo #1: Plain Consumption</h1>
+	<p>
+		This demo show the most simple use of energycost.js.
+		Hover over the plot to see powers, drag your mouse to select a time span.
+	</p>
+	<div id="plot"/>
+	<script type="module">
+		import { createPlot } from "../energycost.mjs";
+		const dataUrl = "consumption.dat";
+		const res = await fetch(dataUrl);
+		if (!res.ok) throw new Error(`HTTP ${res.status} for ${dataUrl}`);
+		const data = await res.text();
+		const plot = createPlot(document.getElementById("plot"), data);
+	</script>
+</body>
+</html>

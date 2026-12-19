@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>energycost.js Demo #4: Consumption and Production</title>
+	<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+	<h1>energycost.js Demo #4: Consumption and Production</h1>
+	<p>This demo shows energy production, which is rewarded with 7.7 ct/kWh.</p>
+	<div id="plot"></div>
+	<script type="module">
+		import { createPlot } from "../energycost.mjs";
+		const dataUrl = "consumption_and_production.dat";
+		const res = await fetch(dataUrl);
+		if (!res.ok) throw new Error(`HTTP ${res.status} for ${dataUrl}`);
+		const data = await res.text();
+		const plot = createPlot(document.getElementById("plot"), data, {
+			currency: "EUR",
+			monthly: 16.9,
+			production: 0.077,
+			consumption: 0.319,
+		});
+	</script>
+</body>
+</html>
